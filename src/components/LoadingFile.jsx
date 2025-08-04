@@ -15,32 +15,35 @@ function LoadingFile({ data }) {
                 </div>
             )}
 
-            {data.type === 'voice' && (
-                <div className="flex w-[40%] h-[60px] pl-[20px] items-center rounded-[20px_20px_0_20px] border-[2px] border-[var(--primary)] bg-[var(--fourth)]">
-                    <div className="text-[0.8rem] mr-[-20px]">
-                        <CircularProgress size="1.4rem" color="secondary" />
-                    </div>
+            {['audio', 'voice'].includes(data.type) && (
+                <div className="flex items-center bg-[var(--primary-2)] rounded-[20px_20px_0_20px] p-[10px_16px]">
+                    <CircularProgress size="1.4rem" color="white" />
                     <img
-                        className="w-[100%] h-[140px] bg-cover mr-[-20px]"
-                        src="https://res.cloudinary.com/diy8dw4cd/image/upload/v1730471445/chat_app/zhwuec3j8ongy50nqgdh.png"
+                        className="h-[60px] ml-[10px] mr-[-8px]"
+                        src="/audio_loading.png"
                     />
+                    <img
+                        className="h-[60px] mr-[-8px]"
+                        src="/audio_loading.png"
+                    />
+                    <img className="h-[60px]" src="/audio_loading.png" />
                 </div>
             )}
 
-            {!['image', 'voice'].includes(data.type) && (
-                <div className="flex items-center max-w-[50%] p-[4px_10px]  text-white break-word rounded-[20px_20px_0_20px] bg-[var(--orange)] ml-1">
+            {!['image', 'voice', 'audio'].includes(data.type) && (
+                <div className="flex items-center max-w-[50%] p-[4px_10px]  text-white break-word rounded-[20px_20px_0_20px] bg-[var(--primary-2)] ml-1">
                     <div className="relative w-[60px]">
-                        <InsertDriveFileIcon className="!text-gray-400 !text-[4rem]" />
+                        <InsertDriveFileIcon className="!text-[var(--white-2)] !text-[4rem]" />
                         <div className="absolute top-[50%] right-[50%] translate-x-[50%] text-[0.8rem]">
                             <CircularProgress size="1.4rem" color="secondary" />
                         </div>
                     </div>
 
                     <div>
-                        <p className="text-[1rem] text-blue-900 max-w-[100px]  lg:max-w-[200px] xl:max-w-[300px] truncate">
+                        <p className="text-[1rem] text-[var(--white-2)] max-w-[100px]  lg:max-w-[200px] xl:max-w-[300px] truncate">
                             {data.name}
                         </p>
-                        <p className="text-[var(--third)] text-[0.8rem]">
+                        <p className="text-[var(--white-2)] text-[0.8rem]">
                             {tranferFileSize(data.size)}
                         </p>
                     </div>

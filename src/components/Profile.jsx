@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import DoneOutlineIcon from '@mui/icons-material/DoneOutline';
 import EditIcon from '@mui/icons-material/Edit';
 import { Avatar, Badge, Button, IconButton, TextField } from '@mui/material';
@@ -8,6 +7,7 @@ import { useAppContext } from '../contexts/AppContext';
 import userService from '../services/UserService';
 import ChangeUserAvatar from './ChangeUserAvatar';
 import { useNavigate } from 'react-router-dom';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 
 function Profile() {
     const navigate = useNavigate();
@@ -47,27 +47,24 @@ function Profile() {
 
     return (
         <div className="absolute top-0 left-0 bottom-0 w-[100%] p-[14px] bg-transparent z-[9999]">
-            <div className="relative bg-[var(--secondary)] w-[100%] h-[100%] flex flex-col items-center p-[32px_20px] rounded-2xl">
+            <div className="relative bg-[var(--white)] w-[100%] h-[100%] flex flex-col items-center p-[32px_20px] rounded-2xl">
                 <IconButton
                     className="w-[40px] h-[40px] top-[32px] left-[20px]"
                     sx={{
                         position: 'absolute !important',
-                        height: '40px',
-                        width: '40px',
-                        '&.MuiIconButton-root': {
-                            backgroundColor: 'var(--primary)',
-                        },
+                        height: '46px',
+                        width: '46px',
                     }}
                     onClick={(e) => {
                         setOpenProfile(false);
                     }}
                 >
-                    <ChevronLeftIcon
-                        className="text-[#aaa4d5]"
-                        fontSize="large"
+                    <ArrowBackIosNewIcon
+                        className="text-[var(--black)]"
+                        fontSize="medium"
                     />
                 </IconButton>
-                <h1 className="text-2xl text-white text-center mt-1 font-semibold">
+                <h1 className="text-2xl text-[var(--black)] text-center mt-1 font-semibold">
                     Profile
                 </h1>
                 <Badge
@@ -92,18 +89,18 @@ function Profile() {
                     ></Avatar>
                 </Badge>
                 <div className="w-[100%] m-10">
-                    <p className="text-[#aaa4d5] font-semibold mb-2">
+                    <p className="text-[var(--primary)] font-semibold mb-2">
                         Your email
                     </p>
                     <div>
-                        <p className="text-[var(--purple-light)]">{email}</p>
+                        <p className="text-[var(--black)]">{email}</p>
                     </div>
-                    <p className="text-[#aaa4d5] font-semibold mb-2 mt-4">
+                    <p className="text-[var(--primary)] font-semibold mb-2 mt-4">
                         Your name
                     </p>
                     <div className="flex justify-between items-center">
                         {!edit && (
-                            <p className="p-[4px_0_4px] text-[var(--purple-light)]">
+                            <p className="p-[4px_0_4px] text-[var(--black)]">
                                 {name}
                             </p>
                         )}
@@ -139,7 +136,7 @@ function Profile() {
                                             marginRight: '0',
                                         },
                                     }}
-                                    className="mr-3 cursor-pointer text-[var(--orange)]"
+                                    className="mr-3 cursor-pointer text-[var(--black)]"
                                 />
                             </IconButton>
                         )}

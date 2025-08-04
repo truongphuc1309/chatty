@@ -2,6 +2,7 @@ import { Button, IconButton } from '@mui/material';
 import React, { memo, useEffect, useRef } from 'react';
 
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import { useConversationContext } from '../contexts/ConversationContext';
 import ConversationAvatar from './common/ConversationAvatar';
 import { useAppContext } from '../contexts/AppContext';
@@ -9,7 +10,11 @@ import { useState } from 'react';
 import { formatLocalTime } from '../utils/formatTime';
 import { useNavigate } from 'react-router-dom';
 
-function ConversationBoxHeader({ setOpenGroupInfo, setOpenConversationBox }) {
+function ConversationBoxHeader({
+    setOpenGroupInfo,
+    setOpenConversationBox,
+    openGroupInfo,
+}) {
     const innerWidth = window.innerWidth;
 
     const navigate = useNavigate();
@@ -53,11 +58,8 @@ function ConversationBoxHeader({ setOpenGroupInfo, setOpenConversationBox }) {
     }, [data]);
 
     return (
-        <div
-            className="h-[86px] bg-[var(--secondary)] flex items-center p-[0_40px] cursor-pointer rounded-2xl"
-            onClick={() => setOpenGroupInfo(true)}
-        >
-            {innerWidth < 768 && (
+        <div className="h-[86px] flex items-center p-[0_20px] cursor-pointer border-b-[1px] border-solid border-[var(--white-2)] relative w-full shadow-md">
+            <div className="ml-[20px] md:hidden">
                 <IconButton
                     color="secondary"
                     sx={{
@@ -79,14 +81,17 @@ function ConversationBoxHeader({ setOpenGroupInfo, setOpenConversationBox }) {
                 >
                     <KeyboardArrowLeftIcon className="!text-[3rem]" />
                 </IconButton>
-            )}
+            </div>
+
             <div>
                 <ConversationAvatar data={data} />
             </div>
             {data?.group && (
-                <div className="ml-4">
-                    <h1 className="text-white text-2xl">{data?.name}</h1>
-                    <p className="text-[#d6d6d6] text-sm">
+                <div className="ml-4 flex-1">
+                    <h1 className="text-[var(--black)] text-2xl">
+                        {data?.name}
+                    </h1>
+                    <p className="text-[var(--black)] text-sm">
                         {data?.members.length}
                         {data?.members.length > 1 ? ' members' : ' member'}
                     </p>
@@ -94,18 +99,24 @@ function ConversationBoxHeader({ setOpenGroupInfo, setOpenConversationBox }) {
             )}
 
             {!data?.group && (
-                <div className="ml-4">
-                    <h1 className="text-white text-2xl">{name}</h1>
+                <div className="ml-4 flex-1 ">
+                    <h1 className="text-[var(--black)] text-2xl">{name}</h1>
                     {online && (
-                        <p className="text-[var(--orange)] text-sm">Online</p>
+                        <p className="text-[var(--primary)] text-sm">Online</p>
                     )}
                     {!online && (
-                        <p className="text-[#8090af] text-sm">
+                        <p className="text-[var(--black)] text-sm">
                             {`Last seen at ${formatLocalTime(lastSeen)}`}
                         </p>
                     )}
                 </div>
             )}
+            <IconButton onClick={() => setOpenGroupInfo(!openGroupInfo)}>
+                <MoreHorizIcon
+                    fontSize="large"
+                    className="text-[var(--primary)]"
+                />
+            </IconButton>
         </div>
     );
 }

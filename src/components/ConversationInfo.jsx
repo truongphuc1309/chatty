@@ -1,4 +1,5 @@
 import AbcIcon from '@mui/icons-material/Abc';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import ExpandLess from '@mui/icons-material/ExpandLess';
@@ -113,57 +114,47 @@ function ConversationInfo({ close }) {
     };
 
     return (
-        <div className="bg-[var(--secondary)] absolute top-[14px] right-[14px] left-[14px] bottom-[14px] p-[32px_40px] flex flex-col items-center overflow-y-scroll z-[999] rounded-2xl">
-            <IconButton
-                sx={{
-                    position: 'absolute',
-                    top: '34px',
-                    left: '40px',
-                    height: '40px',
-                    width: '40px',
-                    '&.MuiIconButton-root': {
-                        backgroundColor: 'var(--primary)',
-                    },
-                }}
-                onClick={close}
-            >
-                <WestIcon className="text-[#aaa4d5] !text-[1.6rem]" />
-            </IconButton>
-            <h1 className="text-[2rem] text-white font-semibold text-center mb-8">
+        <div className="bg-[var(--white)] p-[40px_10px] flex flex-col items-center overflow-y-scroll z-[999] rounded-md lg:ml-[10px] lg:w-[40%] lg:relative w-full h-full absolute top-0 left-0">
+            <div className="absolute top-[28x] left-[40px] lg:hidden">
+                <IconButton
+                    sx={{
+                        height: '40px',
+                        width: '40px',
+                    }}
+                    onClick={close}
+                >
+                    <ArrowBackIosNewIcon className="text-[var(--primary)] !text-[1.8rem]" />
+                </IconButton>
+            </div>
+            <h1 className="text-[1.6rem] text-[var(--black)] font-semibold text-center mb-8">
                 {group ? 'Group Info' : 'User Info'}
             </h1>
             <ConversationAvatar data={data} width={'200px'} size={'large'} />
-            <h1 className="text-[3rem] text-[var(--orange)] text-center">
+            <h1 className="text-[2rem] text-[var(--black)] text-center">
                 {data.group ? name : partner?.name}
             </h1>
-            <div className="w-[400px] mt-8">
+            <div className="mt-8">
                 {!group && (
                     <div>
-                        <h1 className="text-white text-[1.4rem]">Email</h1>
-                        <p className="text-[var(--purple-light)] text-[1.2rem] tracking-widest">
+                        <h1 className="text-[var(--black)] text-[1.4rem]">
+                            Email
+                        </h1>
+                        <p className="text-[var(--primary)] text-[1.2rem] tracking-widest">
                             {partner?.email}
                         </p>
                     </div>
                 )}
                 {group && (
                     <div>
-                        <div className="mb-[1px]">
-                            <ListItemButton
-                                onClick={handleOpenEditList}
-                                sx={{
-                                    backgroundColor: 'var(--primary)',
-                                    '&:hover': {
-                                        backgroundColor: 'var(--primary)',
-                                    },
-                                }}
-                            >
-                                <ListItemText className="text-white">
-                                    Edit
+                        <div className="mb-[1px] min-w-[300px]">
+                            <ListItemButton onClick={handleOpenEditList}>
+                                <ListItemText className="text-[var(--primary)]">
+                                    Manage
                                 </ListItemText>
                                 {openEditList ? (
-                                    <ExpandLess className="text-white" />
+                                    <ExpandLess className="text-[var(--primary)]" />
                                 ) : (
-                                    <ExpandMore className="text-white" />
+                                    <ExpandMore className="text-[var(--primary)]" />
                                 )}
                             </ListItemButton>
                             <Collapse
@@ -175,8 +166,7 @@ function ConversationInfo({ close }) {
                                     component="div"
                                     disablePadding
                                     sx={{
-                                        backgroundColor: 'var(--primary-2)',
-                                        color: '#fff',
+                                        color: 'var(--black)',
                                     }}
                                 >
                                     {admin && (
@@ -190,7 +180,7 @@ function ConversationInfo({ close }) {
                                                 }}
                                             >
                                                 <ListItemIcon>
-                                                    <AbcIcon className="text-white" />
+                                                    <AbcIcon className="text-[var(--black" />
                                                 </ListItemIcon>
                                                 <ListItemText primary="Change group name" />
                                             </ListItemButton>
@@ -201,7 +191,7 @@ function ConversationInfo({ close }) {
                                                 }
                                             >
                                                 <ListItemIcon>
-                                                    <ImageIcon className="text-white" />
+                                                    <ImageIcon className="text-[var(--black)]" />
                                                 </ListItemIcon>
                                                 <ListItemText primary="Change group avatar" />
                                             </ListItemButton>
@@ -214,7 +204,7 @@ function ConversationInfo({ close }) {
                                                 }}
                                             >
                                                 <ListItemIcon>
-                                                    <GroupAddIcon className="text-white" />
+                                                    <GroupAddIcon className="text-[var(--black)] " />
                                                 </ListItemIcon>
                                                 <ListItemText primary="Add members" />
                                             </ListItemButton>
@@ -255,22 +245,14 @@ function ConversationInfo({ close }) {
                         </div>
 
                         <div>
-                            <ListItemButton
-                                onClick={handleOpenMemberList}
-                                sx={{
-                                    backgroundColor: 'var(--primary)',
-                                    '&:hover': {
-                                        backgroundColor: 'var(--primary)',
-                                    },
-                                }}
-                            >
-                                <ListItemText className="text-white text-[1.4rem]">
+                            <ListItemButton onClick={handleOpenMemberList}>
+                                <ListItemText className="text-[var(--primary)] text-[1.4rem]">
                                     {`Member (${members.length})`}
                                 </ListItemText>
                                 {openMemberList ? (
-                                    <ExpandLess className="text-white" />
+                                    <ExpandLess className="text-[var(--primary)]" />
                                 ) : (
-                                    <ExpandMore className="text-white" />
+                                    <ExpandMore className="text-[var(--primary)]" />
                                 )}
                             </ListItemButton>
                             <Collapse
@@ -282,8 +264,7 @@ function ConversationInfo({ close }) {
                                     component="div"
                                     disablePadding
                                     sx={{
-                                        color: '#fff',
-                                        backgroundColor: 'var(--primary-2)',
+                                        color: 'var(--black)',
                                     }}
                                 >
                                     {members.map((e, index) => (

@@ -94,7 +94,7 @@ function SendImgVideoMessage({ setLoadingFiles }) {
                                     (index + 1) % 2 !== 0)
                                     ? 'w-[calc(100%-8px)] h-[360px]'
                                     : 'w-[calc(50%-8px)] h-[200px] '
-                            } rounded-xl overflow-hidden m-1 border-[2px] border-[var(--primary)] relative bg-[var(--third)]`}
+                            } rounded-xl overflow-hidden m-1 border-[2px] border-[var(--primary)] relative bg-[var(--white)]`}
                         >
                             <IconButton
                                 sx={{

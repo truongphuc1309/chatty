@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import SockJS from 'sockjs-client';
 import UserService from '../services/UserService';
 
-const wsUrl = 'http://localhost:8080/ws';
+const wsUrl = process.env.REACT_APP_WS_ENDPOINT;
 export const AppContext = createContext({});
 
 function AppProvider({ children }) {
@@ -69,7 +69,9 @@ function AppProvider({ children }) {
         run();
 
         return () => {
-            socketRef.current.disconnect();
+            if (socketRef.current) {
+                socketRef.current.disconnect();
+            }
             console.log('Log out');
         };
     }, []);

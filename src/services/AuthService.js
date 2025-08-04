@@ -39,6 +39,22 @@ class AuthService {
         );
     };
 
+    static refreshToken = async (acessToken, refreshToken) => {
+        return await handleApiResponse(
+            async () =>
+                await apiUrl.post(
+                    'auth/refresh',
+                    {},
+                    {
+                        headers: {
+                            Refresher: refreshToken,
+                            Changer: acessToken,
+                        },
+                    }
+                )
+        );
+    };
+
     static sendVerificationEmail = async (email) => {
         return await handleApiResponse(
             async () =>

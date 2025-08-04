@@ -1,7 +1,4 @@
 import DeleteIcon from '@mui/icons-material/Delete';
-import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
-import PauseCircleIcon from '@mui/icons-material/PauseCircle';
-import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import {
     Button,
     CircularProgress,
@@ -10,7 +7,6 @@ import {
     DialogTitle,
     IconButton,
 } from '@mui/material';
-import WavesurferPlayer from '@wavesurfer/react';
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../contexts/AppContext';
 import {
@@ -18,10 +14,11 @@ import {
     default as MessageService,
 } from '../services/MessageService';
 import { formatLocalTime, getHours } from '../utils/formatTime';
-import { tranferFileSize } from '../utils/tranferFileSize';
 import SingleAvatar from './common/SingleAvatar';
 import ReadUserAvatars from './ReadUserAvatars';
 import { useConversationContext } from '../contexts/ConversationContext';
+import AudioCard from './common/AudioCard';
+import FileCard from './common/FileCard';
 
 function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
     const { accessToken, socket, user } = useAppContext();
@@ -32,8 +29,6 @@ function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
     const [isHover, setIsHover] = useState(false);
     const [openDeletePopUp, setOpenDeletePopUp] = useState(false);
     const [deletting, setDeletting] = useState(false);
-    const [wavesurfer, setWavesurfer] = useState(null);
-    const [isPlaying, setIsPlaying] = useState(false);
     const [waveWidth, setWaveWidth] = useState(0);
 
     const handleDeleteMessage = async () => {
@@ -52,10 +47,6 @@ function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
         }
         setDeletting(false);
         setOpenDeletePopUp(false);
-    };
-
-    const onReady = (ws) => {
-        setWavesurfer(ws);
     };
 
     const handleReadLastMessage = async () => {
@@ -113,13 +104,19 @@ function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
                     <div
                         className={`max-w-[50%] p-[10px_10px_2px_10px] ${
                             isYour
-                                ? 'rounded-[20px_20px_0_20px] bg-[var(--orange)]'
-                                : 'rounded-[0_20px_20px_20px] bg-[var(--primary)]'
+                                ? 'rounded-[20px_20px_0_20px] bg-[var(--primary)]'
+                                : 'rounded-[0_20px_20px_20px] bg-[var(--white-2)]'
                         } 
                             ${!isYour && !presentAvt ? 'ml-[36px]' : 'ml-1'}`}
                     >
                         {data.active && data.type === 'text' && (
-                            <p className={`text-white break-word`}>
+                            <p
+                                className={`${
+                                    isYour
+                                        ? 'text-white'
+                                        : 'text-[var(--black)]'
+                                } break-word`}
+                            >
                                 {data.content}
                             </p>
                         )}
@@ -132,141 +129,34 @@ function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
                             />
                         )}
 
-                        {data.active && data.type === 'audio' && (
-                            <div
-                                className={`p-[4px_4px] text-white break-word 
-                                    rounded-[16px]
-                                    ${
-                                        isYour
-                                            ? 'bg-[var(--fourth)]'
-                                            : 'bg-[var(--third)]'
-                                    } 
-                            `}
-                            >
-                                <audio
-                                    controls
-                                    className={`max-w-[100%] h-[40px] ${
-                                        isYour ? 'primary-audio' : 'third-audio'
-                                    }`}
-                                >
-                                    <source
-                                        src={data.file.url}
-                                        type="audio/ogg"
-                                    />
-                                    <source
-                                        src={data.file.url}
-                                        type="audio/mpeg"
-                                    />
-                                </audio>
-                            </div>
-                        )}
-
-                        {data.active && data.type === 'voice' && (
-                            <div
-                                id={`message_${data.id}`}
-                                className={`flex overflow-hidden p-[10px] text-white break-word 
-                                    rounded-[16px]
-                                    ${
-                                        isYour
-                                            ? ' bg-[var(--fourth)]'
-                                            : 'bg-[var(--third)]'
-                                    } 
-                            `}
-                            >
-                                <IconButton
-                                    onClick={(e) => {
-                                        if (!isPlaying) wavesurfer.play();
-                                        else wavesurfer.pause();
-                                    }}
-                                    className="!w-[40px] !h-[40px] mr-[20px]"
-                                >
-                                    {!isPlaying && (
-                                        <PlayCircleIcon className="text-[#4236a3] !text-[2rem]" />
-                                    )}
-                                    {isPlaying && (
-                                        <PauseCircleIcon className="text-[#4236a3] !text-[2rem]" />
-                                    )}
-                                </IconButton>
-
-                                <WavesurferPlayer
-                                    width={waveWidth}
-                                    height={40}
-                                    normalize
-                                    waveColor="#3ec5b7"
-                                    url={data.file.url}
-                                    progressColor={'#4236a3'}
-                                    onReady={onReady}
-                                    onPlay={() => setIsPlaying(true)}
-                                    onPause={() => setIsPlaying(false)}
+                        {data.active &&
+                            ['voice', 'audio'].includes(data.type) && (
+                                <AudioCard
+                                    data={data}
+                                    waveWidth={waveWidth}
+                                    isYour={isYour}
                                 />
-                            </div>
-                        )}
+                            )}
 
                         {data.active && data.type === 'video' && (
                             <video
                                 controls
-                                className={`w-auto max-h-[200px] rounded-xl ${
-                                    !isYour && !presentAvt
-                                        ? 'ml-[36px]'
-                                        : 'ml-1'
-                                } border-[2px] border-[var(--primary)]`}
+                                className={`w-auto max-h-[200px] rounded-xl border-[2px] border-[var(--primary)]`}
                             >
                                 <source src={data.file.url} type="video/mp4" />
                             </video>
                         )}
 
                         {data.active && data.type === 'file' && (
-                            <a
-                                href={data.file.downloadUrl}
-                                className={`flex items-center p-[4px_10px]  text-white break-word rounded-[12px] ${
-                                    isYour
-                                        ? 'bg-[var(--fourth)]'
-                                        : 'bg-[var(--third)]'
-                                } 
-                            `}
-                            >
-                                <div className="relative w-[60px]">
-                                    <InsertDriveFileIcon className="text-purple-500 !text-[4rem]" />
-                                    <p className="absolute top-[50%] right-[50%] translate-x-[50%] text-[0.8rem]">
-                                        {
-                                            data.file.originalName.split('.')[
-                                                data.file.originalName.split(
-                                                    '.'
-                                                ).length - 1
-                                            ]
-                                        }
-                                    </p>
-                                </div>
-
-                                <div>
-                                    <p
-                                        className={`text-[1rem] ${
-                                            isYour
-                                                ? 'text-white'
-                                                : 'text-[var(--primary)]'
-                                        } max-w-[100px]  lg:max-w-[200px] xl:max-w-[300px] truncate`}
-                                    >
-                                        {data.file.originalName}
-                                    </p>
-                                    <p
-                                        className={`${
-                                            isYour
-                                                ? 'text-[white]'
-                                                : 'text-[var(--primary)]'
-                                        } text-[0.8rem]`}
-                                    >
-                                        {tranferFileSize(data.file.size)}
-                                    </p>
-                                </div>
-                            </a>
+                            <FileCard data={data} isYour={isYour} />
                         )}
 
                         {!data.active && (
                             <p
-                                className={`bg-transparent p-[4px_10px] text-[var(--purple-light)] border-[var(--purple-light)] border-[1px] ${
+                                className={`bg-transparent p-[4px_10px]  border-[1px] ${
                                     isYour
-                                        ? 'rounded-[20px_20px_0_20px]'
-                                        : 'rounded-[0_20px_20px_20px] '
+                                        ? 'text-[var(--white-2)] border-[var(--white-2)] rounded-[20px_20px_0_20px]'
+                                        : 'text-[var(--black-2)] border-[var(--black-2)] rounded-[0_20px_20px_20px] '
                                 }`}
                             >
                                 {isYour
@@ -282,7 +172,13 @@ function MessageCard({ data, isYour, presentAvt, viewImg, isLast }) {
                                       }`}
                             </p>
                         )}
-                        <p className="text-right text-[0.8rem] text-[var(--purple-light)]">
+                        <p
+                            className={`text-right text-[0.8rem] ${
+                                isYour
+                                    ? 'text-[var(--white-2)]'
+                                    : 'text-[var(--black-2)]'
+                            }`}
+                        >
                             {getHours(data.createdAt)}
                         </p>
                     </div>

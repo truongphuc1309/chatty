@@ -122,8 +122,8 @@ function ConversationCard({ data }) {
 
     return (
         <div
-            className={`flex min-h-[100px] justify-between items-center p-[16px_10px] cursor-pointer border-b-[0.5px] border-b-[#ffffff1f] rounded-2xl
-                ${active ? 'bg-[var(--primary)]' : ''}`}
+            className={`flex min-h-[100px] justify-between items-center p-[16px_10px] cursor-pointer border-b-[#ffffff1f] rounded-2xl w-full  hover:bg-[var(--white-2)]
+                ${active ? 'bg-[var(--white-2)]' : ''}`}
             onClick={() => {
                 navigate(`/c/${data.id}`);
                 setRead(true);
@@ -134,7 +134,7 @@ function ConversationCard({ data }) {
             <div className="w-[80%] flex flex-col justify-around">
                 <div className="flex items-center justify-between">
                     <h1
-                        className={`truncate text-[1.1rem] font-bold w-[70%] text-[#fff]`}
+                        className={`truncate text-[1rem] font-bold w-[70%] text-[var(--black)]`}
                     >
                         {name}
                     </h1>
@@ -142,28 +142,20 @@ function ConversationCard({ data }) {
                 {lastMessage && (
                     <div className="flex items-center ">
                         <p
-                            className={`text-sm  ${
-                                active ? 'text-[#fff]' : 'text-[#aaa4d5]'
-                            } truncate max-w-[50%]`}
+                            className={`text-sm text-[#5c5b5bfd] truncate max-w-[50%]`}
                         >
                             {lastMessage}
                         </p>
                         <FiberManualRecordIcon
                             fontSize="small"
-                            className={`${
-                                active ? 'text-[#fff]' : 'text-[#aaa4d5]'
-                            } `}
+                            className={`text-[#5c5b5bfd]`}
                             sx={{
                                 margin: '0 6px',
                                 height: '8px',
                                 width: '8px',
                             }}
                         />
-                        <p
-                            className={`text-[0.7rem]  ${
-                                active ? 'text-[#fff]' : 'text-[#aaa4d5]'
-                            }`}
-                        >
+                        <p className={`text-[0.7rem] text-[#5c5b5bfd]`}>
                             {time}
                         </p>
                     </div>
@@ -171,7 +163,7 @@ function ConversationCard({ data }) {
             </div>
             {!read && (
                 <div>
-                    <CircleIcon className="text-[var(--green)] !text-[1.2rem]" />
+                    <CircleIcon className="text-[#2598d2] !text-[0.8rem]" />
                 </div>
             )}
         </div>

@@ -61,7 +61,7 @@ function Login() {
 
     return (
         <div className="w-screen h-screen bg-[var(--primary)] flex items-center justify-center">
-            <form className=" bg-white sm:w-[420px] sm:h-auto h-[100%] w-[100%] p-12 shadow-[#00000042] shadow-xl rounded-xl">
+            <form className=" bg-white sm:w-[420px] sm:h-auto h-[100%] w-[100%] p-12 shadow-[#00000042] shadow-xl rounded-xl border-[1px]">
                 <h1 className="text-[var(--primary)] text-center font-bold text-4xl mb-8">
                     Log In
                 </h1>

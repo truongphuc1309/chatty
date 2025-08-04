@@ -71,7 +71,7 @@ function Contacts() {
 
     return (
         <div
-            className="h-[calc(100%-60px)] bg-[var(--secondary)] overflow-y-scroll flex flex-col rounded-2xl p-[20px]"
+            className="h-[calc(100%-60px)] overflow-y-scroll flex flex-col mt-4"
             onScroll={handleScroll}
         >
             {data.map((e, index) => (

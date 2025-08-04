@@ -17,9 +17,9 @@ function SideBar() {
 
     return (
         <div
-            className={`relative bg-transparent lg:w-[30%] md:w-[340px] md:block ${
+            className={`relative bg-[var(--white)] lg:w-[26%] md:w-[340px] md:block ${
                 !openConversationBox ? 'block' : 'hidden'
-            } w-[100%] p-[14px] flex flex-col`}
+            } w-[100%] p-[14px] flex flex-col rounded-md`}
         >
             <SideBarHeader />
             <Contacts />

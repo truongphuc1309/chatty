@@ -81,9 +81,9 @@ function SendFileMessage({ setLoadingFiles }) {
                     }}
                 >
                     {previewFileObj.map((e, index) => (
-                        <div className="h-[120px] bg-[var(--orange)] w-[100%] rounded-xl mb-2 flex items-center p-[10px_20px] relative">
+                        <div className="h-[120px] bg-[var(--white)] w-[100%] rounded-xl mb-2 flex items-center p-[10px_20px] relative">
                             <div className="w-[24%] relative">
-                                <InsertDriveFileIcon className="text-purple-500 !text-[6rem]" />
+                                <InsertDriveFileIcon className="text-[var(--primary)] !text-[6rem]" />
                                 <p className="absolute top-[50%] right-[50%] translate-x-[50%] text-[1.2rem] text-white">
                                     {
                                         e.name.split('.')[
@@ -93,10 +93,10 @@ function SendFileMessage({ setLoadingFiles }) {
                                 </p>
                             </div>
                             <div className="w-[60%]">
-                                <p className="text-[1.2rem] text-white w-[100%] truncate">
+                                <p className="text-[1.2rem] text-[var(--black)] w-[100%] truncate">
                                     {e.name}
                                 </p>
-                                <p className="text-white">
+                                <p className="text-[var(--black)]">
                                     {tranferFileSize(e.size)}
                                 </p>
                             </div>

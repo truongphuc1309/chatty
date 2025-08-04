@@ -59,7 +59,7 @@ function MemberCard({ data, admin }) {
             <div className="w-[30%] flex items-center justify-center">
                 <SingleAvatar data={data} />
             </div>
-            <p className="w-[80%] flex flex-col justify-around truncate text-white">
+            <p className="w-[80%] flex flex-col justify-around truncate text-[var(--black)]">
                 {data.name}
                 {data.id === user.id ? ' (me)' : ''}
             </p>

@@ -19,6 +19,7 @@ import ConversationInfo from './ConversationInfo';
 import LoadingFile from './LoadingFile';
 import MessageCard from './MessageCard';
 import SendMessage from './SendMessage';
+import { use } from 'react';
 
 function ConversationBox() {
     const { id } = useParams();
@@ -148,8 +149,8 @@ function ConversationBox() {
             return (
                 <>
                     {presentTime && (
-                        <div className="relative border-b-[1px] border-b-[#ffffff41] w-[100%]  mt-6 mb-4">
-                            <p className="absolute bottom-[-12px] bg-[var(--secondary)] right-[50%] translate-x-[50%] text-white text-center p-[0_10px]">
+                        <div className="relative border-b-[1px] border-b-[var(--white-2)] w-[100%] mt-6 mb-4">
+                            <p className="absolute bottom-[-12px] bg-[var(--white)] right-[50%] translate-x-[50%] text-[var(--white-2)] text-center p-[0_10px]">
                                 {formatLocalTime(tempTime)}
                             </p>
                         </div>
@@ -163,8 +164,8 @@ function ConversationBox() {
                         isLast={index === 0}
                     />
                     {index === arr.length - 1 && (
-                        <div className="relative border-b-[1px] border-b-[#ffffff41] w-[100%]  mt-6 mb-4">
-                            <p className="absolute bottom-[-12px] bg-[var(--secondary)] right-[50%] translate-x-[50%] text-white text-center p-[0_10px]">
+                        <div className="relative border-b-[1px] border-b-[var(--white-2)] w-[100%]  mt-6 mb-4">
+                            <p className="absolute bottom-[-12px] bg-[var(--white)] right-[50%] translate-x-[50%] text-[var(--white-2)] text-center p-[0_10px]">
                                 {formatLocalTime(currentTimeMess)}
                             </p>
                         </div>
@@ -176,77 +177,80 @@ function ConversationBox() {
 
     return (
         <div
-            className={`relative h-screen flex-1 ${
-                openConversationBox ? 'flex' : 'flex'
-            } flex-col lg:b bg-transparent p-[14px]`}
+            className={`relative h-full flex-1 ${
+                openConversationBox ? 'flex' : 'hidden'
+            } flex ml-[0] md:ml-[10px]`}
         >
-            <ConversationBoxHeader
-                setOpenGroupInfo={setOpenGroupInfo}
-                setOpenConversationBox={setOpenConversationBox}
-            />
+            <div className="h-full flex flex-col flex-1 rounded-md  bg-[var(--white)] p-[14px_0]">
+                <ConversationBoxHeader
+                    openGroupInfo={openGroupInfo}
+                    setOpenGroupInfo={setOpenGroupInfo}
+                    setOpenConversationBox={setOpenConversationBox}
+                />
 
-            {openGroupInfo && <ConversationInfo close={closeGroupInfo} />}
-            <div
-                className="flex-1 flex flex-col-reverse p-[10px_20px] overflow-y-scroll overflow-x-hidden bg-[var(--secondary)] rounded-2xl mt-[14px]"
-                onScroll={handleScroll}
-            >
-                {loadingFiles.map((e) => (
-                    <LoadingFile data={e} />
-                ))}
-                {handleRenderMessage(messages)}
-                {loading && (
-                    <CircularProgress
-                        color="secondary"
-                        className="m-[20px_auto]"
-                    />
-                )}
+                <div
+                    className="flex-1 flex flex-col-reverse p-[10px_20px] overflow-y-scroll overflow-x-hidden bg-[var(--white)] rounded-2xl"
+                    onScroll={handleScroll}
+                >
+                    {loadingFiles.map((e, i) => (
+                        <LoadingFile key={i} data={e} />
+                    ))}
+                    {handleRenderMessage(messages)}
+                    {loading && (
+                        <CircularProgress
+                            color="secondary"
+                            className="m-[20px_auto]"
+                        />
+                    )}
+                </div>
+
+                <SendMessage
+                    setMessages={setMessages}
+                    setLoadingFiles={setLoadingFiles}
+                />
+
+                <Dialog open={viewImg}>
+                    <DialogTitle className="flex items-center">
+                        <Avatar src={viewImg || ''} />
+                        <p className="text-[var(--primary)] text-[1.4rem] ml-4">
+                            {viewImg?.user.name}
+                        </p>
+                    </DialogTitle>
+                    <DialogContent>
+                        <img src={viewImg?.file.url} />
+                    </DialogContent>
+                    <DialogActions>
+                        <Button
+                            sx={{
+                                width: '100%',
+                                padding: '20px',
+                            }}
+                            color="secondary"
+                            variant="outlined"
+                            onClick={(e) => {
+                                setViewImg(null);
+                            }}
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            sx={{
+                                width: '100%',
+                                padding: '20px',
+                            }}
+                            onClick={() => {}}
+                            variant="contained"
+                            color="secondary"
+                        >
+                            <a href={viewImg?.file.downloadUrl}>
+                                Download
+                                <DownloadIcon className="ml-2" />
+                            </a>
+                        </Button>
+                    </DialogActions>
+                </Dialog>
             </div>
-
-            <SendMessage
-                setMessages={setMessages}
-                setLoadingFiles={setLoadingFiles}
-            />
-
-            <Dialog open={viewImg}>
-                <DialogTitle className="flex items-center">
-                    <Avatar src={viewImg || ''} />
-                    <p className="text-[var(--primary)] text-[1.4rem] ml-4">
-                        {viewImg?.user.name}
-                    </p>
-                </DialogTitle>
-                <DialogContent>
-                    <img src={viewImg?.file.url} />
-                </DialogContent>
-                <DialogActions>
-                    <Button
-                        sx={{
-                            width: '100%',
-                            padding: '20px',
-                        }}
-                        color="secondary"
-                        variant="outlined"
-                        onClick={(e) => {
-                            setViewImg(null);
-                        }}
-                    >
-                        Cancel
-                    </Button>
-                    <Button
-                        sx={{
-                            width: '100%',
-                            padding: '20px',
-                        }}
-                        onClick={() => {}}
-                        variant="contained"
-                        color="secondary"
-                    >
-                        <a href={viewImg?.file.downloadUrl}>
-                            Download
-                            <DownloadIcon className="ml-2" />
-                        </a>
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            {openGroupInfo && <ConversationInfo close={closeGroupInfo} />}
         </div>
     );
 }

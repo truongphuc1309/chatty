@@ -1,6 +1,6 @@
 :root {
-    --primary: #4e426d;
-    --primary-2: #4e426d91;
+    --primary: #285c94;
+    --primary-2: #285c94a6;
     --secondary: #5c4e81;
     --third: #ccc7f3;
     --fourth: #c5863ea2;
@@ -9,6 +9,10 @@
     --orange: #efaa86;
     --orange-2: #efab868e;
     --purple-light: #917bcf;
+    --white: #e8e8e8;
+    --white-2: #c4c4c4;
+    --black: #404040;
+    --black-2: #6f6f6f;
 }
 
 html {
@@ -39,11 +43,11 @@ code {
 }
 
 .primary-audio::-webkit-media-controls-panel {
-    background-color: #d5935a;
+    background-color: var(--primary);
 }
 
 .third-audio::-webkit-media-controls-panel {
-    background-color: var(--third);
+    background-color: var(--white);
 }
 
 @tailwind base;
@@ -80,7 +84,7 @@ code {
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #6f5ba6;
+    background: var(--white-2);
     border-radius: 5px;
 }
 

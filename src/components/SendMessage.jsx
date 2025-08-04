@@ -82,7 +82,7 @@ function SendMessage({ setLoadingFiles }) {
                         height: '46px',
                         width: '46px',
                         '&.MuiIconButton-root': {
-                            backgroundColor: 'var(--orange)',
+                            backgroundColor: 'var(--primary)',
                         },
                     }}
                     onClick={() => {
@@ -155,9 +155,9 @@ function SendMessage({ setLoadingFiles }) {
                 {openUploadOptions && (
                     <div
                         ref={uploadOptionsRef}
-                        className="absolute bg-[var(--primary)] min-w-[160px] bottom-[100%] right-0 mb-[10px] rounded-xl text-white z-[99]"
+                        className="absolute bg-[var(--white)] min-w-[160px] bottom-[100%] right-0 mb-[10px] rounded-xl text-white z-[99] shadow-md shadow-[var(--black-2)]"
                     >
-                        <List>
+                        <List className="text-[var(--black)]">
                             <ListItemButton
                                 onClick={(e) => {
                                     document

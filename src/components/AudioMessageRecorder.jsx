@@ -117,7 +117,7 @@ const AudioMessageRecorder = ({ setOpenRecorder, setLoadingFiles }) => {
     }, [audioBlobs]);
 
     return (
-        <div className="bg-[var(--secondary)] absolute top-0 bottom-0 right-0 left-0 flex items-center rounded-2xl">
+        <div className="bg-[var(--white)] absolute top-0 bottom-0 right-0 left-0 flex items-center rounded-2xl">
             <IconButton
                 className="!mr-[10px] !ml-[20px]"
                 onClick={closeRecorder}
@@ -130,21 +130,21 @@ const AudioMessageRecorder = ({ setOpenRecorder, setLoadingFiles }) => {
                         record={record}
                         className="sound-wave flex-1 !h-[60px]"
                         onStop={onStop}
-                        strokeColor="#917bcf"
-                        backgroundColor="#5c4e81"
+                        strokeColor="#285c94"
+                        backgroundColor="#e8e8e8"
                         audioBitsPerSecond={240000} // Tăng chất lượng âm thanh
                         echoCancellation={true} // Bỏ tiếng vang
                         autoGainControl={true}
                     />
 
-                    <p className="ml-2 text-white">
+                    <p className="ml-2 text-[var(--black)]">
                         {formatTimestamp(timestamp)}
                     </p>
                     <IconButton
                         className="!mr-[10px] !ml-[10px]"
                         onClick={stopRecording}
                     >
-                        <StopIcon className="!text-[2rem] text-white" />
+                        <StopIcon className="!text-[2rem] text-[var(--primary)]" />
                     </IconButton>
                 </div>
             )}
@@ -164,20 +164,25 @@ const AudioMessageRecorder = ({ setOpenRecorder, setLoadingFiles }) => {
                         }}
                     >
                         {!isPlaying && (
-                            <PlayCircleIcon className="text-white !text-[2rem]" />
+                            <PlayCircleIcon className="text-[var(--primary)] !text-[2rem]" />
                         )}
                         {isPlaying && (
-                            <PauseCircleIcon className="text-white !text-[2rem]" />
+                            <PauseCircleIcon className="text-[var(--primary)] !text-[2rem]" />
                         )}
                     </IconButton>
 
                     <WavesurferPlayer
                         width={waveWidth}
                         height={50}
-                        waveColor="violet"
+                        waveColor="#c4c4c4"
                         normalize
+                        barWidth={4}
+                        barRadius={6}
+                        cursorWidth={4}
+                        barGap={3}
+                        dragToSeek={true}
                         url={audioUrl}
-                        progressColor={'#4236a3'}
+                        progressColor={'#285c94'}
                         onReady={onReady}
                         onPlay={() => setIsPlaying(true)}
                         onPause={() => setIsPlaying(false)}
@@ -193,7 +198,7 @@ const AudioMessageRecorder = ({ setOpenRecorder, setLoadingFiles }) => {
                             marginLeft: '10px',
                         }}
                     >
-                        <MicIcon className="text-[var(--orange)] !text-[2rem]" />
+                        <MicIcon className="text-[var(--primary)] !text-[2rem]" />
                     </IconButton>
 
                     <IconButton

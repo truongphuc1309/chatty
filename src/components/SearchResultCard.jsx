@@ -52,7 +52,7 @@ function SearchResultCard({ data, closeSearch }) {
     return (
         <div>
             <div
-                className="flex min-h-[100px] justify-between p-[16px_10px] border-b-[0.5px] border-b-[#ffffff1f]  cursor-pointer"
+                className="flex min-h-[100px] justify-between p-[16px_10px] border-b-[0.5px] border-b-[#ffffff1f]  cursor-pointer  hover:bg-[var(--white-2)] rounded-2xl w-full"
                 onClick={handleClick}
             >
                 <div className="w-[30%] flex items-center justify-center">
@@ -63,10 +63,10 @@ function SearchResultCard({ data, closeSearch }) {
                     ></Avatar>
                 </div>
                 <div className="w-[80%] flex flex-col justify-center">
-                    <p className="truncate text-[#fff] text-[1.2rem]">
+                    <p className="truncate text-[var(--black)] text-[1.2rem]">
                         {data.name}
                     </p>
-                    <p className="truncate text-[#a7a6a6] text-[0.8rem]">
+                    <p className="truncate text-[v  ar(--black)] text-[0.8rem]">
                         {data.email}
                     </p>
                 </div>

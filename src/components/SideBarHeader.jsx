@@ -33,25 +33,25 @@ import useOutsideClick from '../hooks/useOutsideClick';
 function SideBarHeader() {
     const textStyle = {
         '&.MuiTextField-root': {
-            backgroundColor: 'var(--secondary)',
+            backgroundColor: 'var(--white-2)',
             borderRadius: '40px',
 
             '& .MuiInputBase-inputSizeSmall': {
-                color: 'var(--purple-light)',
+                color: 'var(--black)',
             },
             '& .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'var(--secondary)',
+                borderColor: 'transparent   ',
                 borderWidth: '3px',
             },
 
             '&:hover .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'var(--purple-light)',
+                borderColor: 'transparent',
                 borderWidth: '3px',
                 transition: 'all 0.4s',
             },
 
             '& .Mui-focused .MuiOutlinedInput-notchedOutline': {
-                borderColor: 'var(--purple-light)',
+                borderColor: 'transparent',
                 borderWidth: '3px',
             },
         },
@@ -132,12 +132,11 @@ function SideBarHeader() {
                 <IconButton
                     id="menu-button"
                     variant="text"
-                    color="secondary"
                     sx={{
                         height: '40px',
                         width: '40px',
                         '&.MuiIconButton-root': {
-                            backgroundColor: 'var(--secondary)',
+                            backgroundColor: 'transparent',
                         },
                     }}
                     onClick={(e) => {
@@ -146,7 +145,7 @@ function SideBarHeader() {
                     }}
                 >
                     <MenuIcon
-                        className="cursor-pointer text-[#aaa4d5] !text-[1.6rem]"
+                        className="cursor-pointer text-[var(--black)] !text-[1.6rem]"
                         fontSize="large"
                     ></MenuIcon>
                 </IconButton>
@@ -155,12 +154,11 @@ function SideBarHeader() {
             {search && (
                 <IconButton
                     variant="text"
-                    color="secondary"
                     sx={{
                         height: '40px',
                         width: '40px',
                         '&.MuiIconButton-root': {
-                            backgroundColor: 'var(--secondary)',
+                            backgroundColor: 'trnsparent',
                         },
                     }}
                     onClick={(e) => {
@@ -169,7 +167,7 @@ function SideBarHeader() {
                     }}
                 >
                     <WestIcon
-                        className="cursor-pointer !text-[#aaa4d5] !text-[1.6rem]"
+                        className="cursor-pointer !text-[var(--black)] !text-[1.6rem]"
                         fontSize="large"
                     />
                 </IconButton>
@@ -183,9 +181,9 @@ function SideBarHeader() {
                             minWidth: '200px',
                             left: 0,
                             zIndex: 999,
-                            bgcolor: 'var(--primary)',
+                            bgcolor: 'var(--white)',
                             borderRadius: '10px',
-                            boxShadow: '0 0 10px var(--purple-light)',
+                            boxShadow: '0 0 20px var(--black)',
                         }}
                     >
                         <ListItemButton
@@ -198,11 +196,11 @@ function SideBarHeader() {
                             }}
                         >
                             <ListItemIcon>
-                                <AccountCircleIcon className="text-white" />
+                                <AccountCircleIcon className="text-[var(--black)]" />
                             </ListItemIcon>
                             <ListItemText
                                 primary="Profile"
-                                className="text-white"
+                                className="text-[var(--black)]"
                             />
                         </ListItemButton>
                         <ListItemButton
@@ -212,11 +210,11 @@ function SideBarHeader() {
                             }}
                         >
                             <ListItemIcon>
-                                <AddCircleIcon className="text-white" />
+                                <AddCircleIcon className="text-[var(--black)]" />
                             </ListItemIcon>
                             <ListItemText
                                 primary="New group"
-                                className="text-white"
+                                className="text-[var(--black)]"
                             />
                         </ListItemButton>
                         <ListItemButton
@@ -225,11 +223,11 @@ function SideBarHeader() {
                             onClick={handleOpenLogoutPopUp}
                         >
                             <ListItemIcon>
-                                <LogoutIcon className="text-white" />
+                                <LogoutIcon className="text-[var(--black)]" />
                             </ListItemIcon>
                             <ListItemText
                                 primary="Log Out"
-                                className="text-white"
+                                className="text-[var(--black)]"
                             />
                         </ListItemButton>
                     </List>
@@ -238,6 +236,7 @@ function SideBarHeader() {
 
             <FormControl className="w-[80%]">
                 <TextField
+                    placeholder="Search"
                     autoComplete="off"
                     className="rounded-sm"
                     size="small"
@@ -258,7 +257,7 @@ function SideBarHeader() {
                                 position="start"
                                 className="cursor-pointer"
                             >
-                                <SearchIcon className="text-[#aaa4d5]" />
+                                <SearchIcon className="text-[var(--black)]" />
                             </InputAdornment>
                         ),
                         endAdornment: (
@@ -272,7 +271,7 @@ function SideBarHeader() {
                                             setFilled(false);
                                         }}
                                     >
-                                        <ClearIcon className="!text-[#aaa4d5]" />
+                                        <ClearIcon className="!text-[var(--black)]" />
                                     </InputAdornment>
                                 )}
                             </>
@@ -281,7 +280,7 @@ function SideBarHeader() {
                 />
             </FormControl>
             {search && (
-                <div className='className="flex flex-col bg-[var(--secondary)] absolute top-[100%] h-[calc(100vh-100%-28px)] w-[100%] z-[999] overflow-y-scroll p-[20px] rounded-2xl'>
+                <div className='className="flex flex-col bg-[var(--white)] absolute top-[100%] h-[calc(100vh-100%-28px)] w-[100%] z-[999] overflow-y-scroll p-[20px] rounded-2xl'>
                     {data.map((e) => (
                         <SearchResultCard
                             data={e}
